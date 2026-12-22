@@ -1,0 +1,185 @@
+/*
+ * Admin screens.
+ * Brand: plum, paper, one marigold highlight. Fraunces for headlines only;
+ * everything else stays in the WordPress admin's own type and controls.
+ */
+@font-face {
+	font-family: "CP Fraunces"; font-style: normal; font-weight: 100 900; font-display: swap;
+	src: url(../fonts/fraunces-latin-normal.woff2) format("woff2");
+}
+@font-face {
+	font-family: "CP Fraunces"; font-style: italic; font-weight: 100 900; font-display: swap;
+	src: url(../fonts/fraunces-latin-italic.woff2) format("woff2");
+}
+
+body.toplevel_page_blipev-settings { background: #FBF3E4; }
+.blipev-admin {
+	--cp-plum: #2A1E3B; --cp-paper: #FBF3E4; --cp-gold: #F2A93B; --cp-ink: #1D1528;
+	--cp-violet: #5B3F86; --cp-lilac: #DCD3EC; --cp-sand: #E6DCC8; --cp-slate: #5C5068;
+	--cp-display: "CP Fraunces", Georgia, "Times New Roman", serif;
+	color: var(--cp-ink); margin-top: 0;
+}
+.blipev-admin a { color: var(--cp-violet); }
+.blipev-admin a:hover { color: var(--cp-plum); }
+.blipev-admin a:focus-visible, .blipev-admin button:focus-visible, .blipev-admin summary:focus-visible {
+	outline: 2px solid var(--cp-violet); outline-offset: 2px; box-shadow: none;
+}
+.blipev-admin code { background: #fff; border: 1px solid var(--cp-sand); border-radius: 5px; padding: 1px 6px; }
+.blipev-muted { color: var(--cp-slate); }
+
+/* Header: slim, white, the lockup and where things stand. */
+.blipev-top {
+	display: flex; align-items: center; gap: 12px; margin: 0 -20px 0 -22px; padding: 14px 24px 10px;
+	background: #fff;
+}
+.blipev-lockup { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+.blipev-lockup svg { display: block; }
+.blipev-wordmark { font-family: var(--cp-display); font-weight: 600; font-size: 23px; letter-spacing: -.02em; color: var(--cp-ink); line-height: 1; }
+.blipev-wordmark em { font-weight: 400; font-style: italic; }
+.blipev-badge {
+	display: inline-block; font-size: 11px; font-weight: 600; background: var(--cp-lilac); color: var(--cp-plum);
+	border-radius: 999px; padding: 2px 9px; vertical-align: middle; letter-spacing: 0;
+}
+.blipev-pillstat {
+	margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; text-decoration: none;
+	color: var(--cp-slate) !important; border: 1px solid var(--cp-sand); border-radius: 999px; padding: 5px 12px 5px 10px; background: #fff;
+}
+.blipev-pillstat::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #b9b0c4; }
+.blipev-pillstat--ok::before { background: #2E8B57; }
+.blipev-pillstat--warn::before { background: var(--cp-gold); box-shadow: 0 0 0 3px rgba(242,169,59,.25); }
+
+/* Sections. The gold bar marks "this one". */
+.blipev-tabs {
+	display: flex; flex-wrap: wrap; gap: 2px; margin: 0 -20px 22px -22px; padding: 0 16px;
+	background: #fff; border-bottom: 1px solid var(--cp-sand);
+}
+.blipev-tab {
+	position: relative; padding: 11px 12px 13px; font-size: 14px; text-decoration: none; color: var(--cp-slate) !important;
+}
+.blipev-tab:hover { color: var(--cp-plum) !important; }
+.blipev-tab.is-active { color: var(--cp-plum) !important; font-weight: 600; }
+.blipev-tab.is-active::after {
+	content: ""; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 4px; border-radius: 4px 4px 0 0; background: var(--cp-gold);
+}
+.blipev-admin .wp-header-end { margin: 0; border: 0; }
+.blipev-admin__body { max-width: 1360px; }
+.blipev-admin--appearance .blipev-admin__body { max-width: none; }
+
+/* Type */
+.blipev-h, .blipev-admin h2 { font-size: 16px; font-weight: 600; color: var(--cp-ink); margin: 0 0 8px; }
+.blipev-intro { margin: 0 0 18px; max-width: 720px; }
+.blipev-intro .blipev-h { font-family: var(--cp-display); font-weight: 600; font-size: 26px; letter-spacing: -.015em; line-height: 1.15; margin-bottom: 6px; }
+.blipev-intro p { font-size: 14px; color: var(--cp-slate); margin: 0; }
+.blipev-eyebrow-admin { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--cp-violet); margin: 0 0 8px; }
+
+/* Buttons: plum pill, outline for the rest. */
+.blipev-admin .button, .blipev-admin .button-secondary {
+	border-radius: 999px; padding: 2px 16px; border-color: var(--cp-plum); color: var(--cp-plum); background: transparent; font-weight: 500;
+}
+.blipev-admin .button:hover { background: rgba(42,30,59,.06); border-color: var(--cp-plum); color: var(--cp-plum); }
+.blipev-admin .button-primary { background: var(--cp-plum); border-color: var(--cp-plum); color: var(--cp-paper); }
+.blipev-admin .button-primary:hover, .blipev-admin .button-primary:focus { background: #3B2B52; border-color: #3B2B52; color: #fff; }
+.blipev-admin .button:focus, .blipev-admin .button-primary:focus { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--cp-violet); outline: 0; }
+.blipev-admin .button.button-hero { padding: 6px 26px; font-size: 15px; min-height: 46px; line-height: 2.1; }
+.blipev-admin .button-link-delete { border-color: transparent; color: #a32626; background: transparent; }
+.blipev-admin .button-link-delete:hover { background: rgba(163,38,38,.07); border-color: transparent; color: #a32626; }
+.blipev-admin input[type="text"]:focus, .blipev-admin input[type="url"]:focus, .blipev-admin input[type="email"]:focus, .blipev-admin input[type="password"]:focus,
+.blipev-admin input[type="number"]:focus, .blipev-admin select:focus, .blipev-admin textarea:focus {
+	border-color: var(--cp-violet); box-shadow: 0 0 0 1px var(--cp-violet); outline: 0;
+}
+.blipev-admin input[type="checkbox"]:checked::before { filter: hue-rotate(60deg) saturate(.6); }
+.blipev-admin input[type="radio"]:checked::before { background-color: var(--cp-plum); }
+.blipev-admin input[type="checkbox"]:focus, .blipev-admin input[type="radio"]:focus { border-color: var(--cp-violet); box-shadow: 0 0 0 1px var(--cp-violet); }
+
+/* Surfaces */
+.blipev-panel, .blipev-form, .blipev-admin .blipev-advanced {
+	background: #fff; border: 1px solid var(--cp-sand); border-radius: 14px; padding: 20px 24px; margin: 0 0 18px;
+}
+.blipev-form .blipev-panel { background: transparent; }
+.blipev-admin .blipev-advanced .blipev-form, .blipev-admin--appearance .blipev-form { background: none; border: 0; padding: 0; margin: 0; border-radius: 0; }
+.blipev-admin .notice { border-radius: 10px; border-top-color: var(--cp-sand); border-right-color: var(--cp-sand); border-bottom-color: var(--cp-sand); box-shadow: none; margin: 0 0 16px; }
+.blipev-admin .notice-success { border-left-color: #2E8B57; }
+.blipev-admin .notice-warning { border-left-color: var(--cp-gold); }
+.blipev-admin .form-table th { color: var(--cp-ink); font-weight: 600; }
+.blipev-admin .form-table .description, .blipev-admin p.description { color: var(--cp-slate); }
+.blipev-admin h3 { font-size: 14px; margin: 22px 0 6px; }
+
+.blipev-status { font-size: 14px; margin: 0 0 10px; padding-left: 22px; position: relative; }
+.blipev-status::before { content: ""; position: absolute; left: 4px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: #b9b0c4; }
+.blipev-status--ok::before { background: #2E8B57; }
+.blipev-status--warn::before { background: var(--cp-gold); }
+.blipev-status--err::before { background: #c0392b; }
+.blipev-status--err { color: #9d2a1f; }
+.blipev-inline-form { display: inline-block; margin: 0; }
+.blipev-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 6px 0 10px; }
+.blipev-steps li { margin-bottom: 6px; max-width: 760px; }
+.blipev-admin .blipev-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin: 0 4px 0 2px; vertical-align: middle; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); }
+.blipev-taggroups { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 10px 0 20px; }
+.blipev-taggroup { background: #fff; border: 1px solid var(--cp-sand); border-radius: 10px; padding: 8px 12px 10px; }
+.blipev-taggroup legend { font-weight: 600; padding: 0 4px; }
+.blipev-taggroup label { display: block; margin: 4px 0; }
+.blipev-pro-box { border: 1px dashed #cfc3dd; border-radius: 12px; padding: 4px 16px 8px; margin: 24px 0 8px; background: #faf8fd; }
+.blipev-contacts { max-width: 760px; border-color: var(--cp-sand); border-radius: 10px; overflow: hidden; }
+.blipev-contacts input, .blipev-contacts select { width: 100%; }
+.blipev-admin .blipev-advanced > summary { cursor: pointer; font-weight: 600; }
+.blipev-admin .blipev-advanced[open] > summary { margin-bottom: 10px; }
+.blipev-legal { color: var(--cp-slate); font-size: 12px; margin: 26px 0 8px; opacity: .85; }
+
+/* Home */
+.blipev-hero {
+	display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, 1fr); gap: 36px; align-items: center;
+	background: #fff; border: 1px solid var(--cp-sand); border-radius: 18px; padding: 34px 36px; margin-bottom: 18px;
+}
+
+.blipev-admin .blipev-hero__h { font-family: var(--cp-display); font-weight: 600; font-size: 34px; line-height: 1.1; letter-spacing: -.02em; color: var(--cp-ink); margin: 0 0 12px; }
+.blipev-hero__h em { font-weight: 400; font-style: italic; }
+.blipev-hero__text p { font-size: 15px; line-height: 1.55; color: var(--cp-slate); max-width: 46ch; margin: 0 0 14px; }
+.blipev-hero__text .blipev-actions { margin-top: 20px; }
+.blipev-press { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.blipev-press__step { margin: 0; position: relative; }
+.blipev-press__step a {
+	display: flex; flex-direction: column; gap: 1px; text-decoration: none; padding: 11px 16px 11px 44px; border-radius: 999px;
+	background: var(--cp-paper); color: var(--cp-slate) !important; font-size: 13px;
+}
+.blipev-press__step a strong { color: var(--cp-ink); font-size: 14px; font-weight: 600; }
+.blipev-press__step a:hover { background: #f6ead3; }
+.blipev-press__dot { position: absolute; left: 14px; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; border: 2px solid #cfc4ae; box-sizing: border-box; pointer-events: none; }
+.blipev-press__step.is-now a { background: var(--cp-plum); color: var(--cp-lilac) !important; }
+.blipev-press__step.is-now a strong { color: var(--cp-paper); }
+.blipev-press__step.is-now .blipev-press__dot { background: var(--cp-gold); border-color: var(--cp-gold); }
+.blipev-press__step.is-done .blipev-press__dot {
+	background: var(--cp-plum) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FBF3E4' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/11px no-repeat;
+	border-color: var(--cp-plum);
+}
+.blipev-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.blipev-tile {
+	display: flex; flex-direction: column; gap: 6px; background: #fff; border: 1px solid var(--cp-sand); border-radius: 14px;
+	padding: 18px 20px; text-decoration: none; color: var(--cp-slate) !important; transition: border-color .15s ease, transform .15s ease;
+}
+.blipev-tile:hover { border-color: var(--cp-plum); transform: translateY(-1px); }
+.blipev-tile strong { color: var(--cp-ink); font-size: 15px; }
+.blipev-tile__icon { width: 40px; height: 40px; border-radius: 11px; background: var(--cp-plum); color: var(--cp-paper); display: grid; place-items: center; margin-bottom: 6px; }
+.blipev-panel--pro { max-width: 720px; padding: 30px 34px; }
+.blipev-checks { list-style: none; margin: 14px 0; padding: 0; }
+.blipev-checks li { padding-left: 26px; margin: 8px 0; position: relative; font-size: 14px; }
+.blipev-checks li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 14px; height: 6px; border-radius: 3px; background: var(--cp-lilac); }
+
+
+@media (max-width: 1180px) {
+	.blipev-hero { grid-template-columns: minmax(0, 1fr); padding: 26px 24px; }
+}
+@media (max-width: 782px) {
+	.blipev-top, .blipev-tabs { margin-left: -12px; margin-right: -10px; }
+	.blipev-hero__h { font-size: 28px; }
+	.blipev-pillstat { display: none; }
+}
+.blipev-admin #blipev-slug { width: 120px; }
+.blipev-prohint { margin: 14px 0 0; font-size: 13px; color: var(--cp-slate); }
+.blipev-prohint--box { border: 1px dashed #cfc3dd; border-radius: 14px; padding: 14px 18px; background: #faf8fd; margin: 0 0 12px; }
+
+/* A how-to box inside a settings section */
+.blipev-howto { margin: 12px 0 4px; padding: 12px 16px; background: var(--cp-paper); border: 1px solid var(--cp-sand); border-radius: 12px; max-width: 760px; }
+.blipev-howto p { margin: 0 0 8px; }
+.blipev-howto ul { margin: 0 0 8px; }
+.blipev-howto li { margin: 0 0 6px; }
+.blipev-howto p:last-child { margin-bottom: 0; }

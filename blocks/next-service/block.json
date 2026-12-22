@@ -1,0 +1,20 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blipev/next-service",
+	"title": "Next Service",
+	"category": "widgets",
+	"icon": "clock",
+	"description": "The next service day and times, with address and a watch online link.",
+	"keywords": [ "service", "sunday", "times" ],
+	"textdomain": "blipsite-events",
+	"attributes": {
+		"heading": { "type": "string", "default": "" },
+		"style": { "type": "string", "default": "card" },
+		"showCountdown": { "type": "boolean", "default": true },
+		"showAddress": { "type": "boolean", "default": true }
+	},
+	"supports": { "html": false, "spacing": { "margin": true } },
+	"editorScript": "blipev-blocks-editor",
+	"style": "blipev-frontend"
+}

@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "blipev/events",
+	"title": "Planning Center Events",
+	"category": "widgets",
+	"icon": "calendar-alt",
+	"description": "Upcoming events from Planning Center Calendar, filtered by Church Center category or tags.",
+	"keywords": [ "events", "calendar", "church center", "planning center" ],
+	"textdomain": "blipsite-events",
+	"attributes": {
+		"category": { "type": "string", "default": "" },
+		"tags": { "type": "string", "default": "" },
+		"hideTags": { "type": "string", "default": "" },
+		"layout": { "type": "string", "default": "" },
+		"count": { "type": "number", "default": 6 },
+		"heading": { "type": "string", "default": "" },
+		"showImages": { "type": "boolean", "default": true },
+		"showFilters": { "type": "boolean", "default": false },
+		"groupRecurring": { "type": "boolean", "default": true },
+		"featuredOnly": { "type": "boolean", "default": false },
+		"showMoreLink": { "type": "boolean", "default": false },
+		"showIcal": { "type": "boolean", "default": false }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ], "spacing": { "margin": true } },
+	"editorScript": "blipev-blocks-editor",
+	"style": "blipev-frontend"
+}
